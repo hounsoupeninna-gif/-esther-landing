@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ta recette offerte — Esther is Cooking</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #F5EBD0;
+  --cream-light: #FAF3E2;
+  --cream-dark: #EDE0C4;
+  --orange: #F7941D;
+  --orange-dark: #E07F08;
+  --brown: #2B1A0D;
+  --brown-mid: #3D2410;
+  --brown-light: rgba(43,26,13,0.6);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--brown);
+  padding: 60px 24px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247,148,29,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 60px; left: -80px;
+  width: 250px; height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247,148,29,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(247,148,29,0.12);
+  border: 1px solid rgba(247,148,29,0.3);
+  border-radius: 50px;
+  padding: 8px 20px;
+  margin-bottom: 32px;
+}
+
+.hero-badge span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 6vw, 62px);
+  font-weight: 900;
+  color: white;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+
+.hero-title .accent {
+  color: var(--orange);
+  font-style: italic;
+  display: block;
+}
+
+.hero-subtitle {
+  font-size: clamp(15px, 2.5vw, 18px);
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  font-weight: 300;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── PHOTO PLACEHOLDER ── */
+.photo-placeholder {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(247,148,29,0.15);
+  border: 3px solid rgba(247,148,29,0.3);
+  margin: 0 auto 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* ⬇ REMPLACER PAR : <img src="photo-esther.jpg" ...> */
+}
+
+.photo-placeholder svg {
+  color: rgba(247,148,29,0.5);
+}
+
+.photo-placeholder span {
+  font-size: 10px;
+  color: rgba(247,148,29,0.4);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ── FORM CARD ── */
+.form-card {
+  background: var(--cream-light);
+  border-radius: 20px 20px 0 0;
+  padding: 40px 32px 48px;
+  margin-top: 20px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.2);
+}
+
+.form-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.form-card-sub {
+  font-size: 13px;
+  color: var(--brown-light);
+  text-align: center;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--brown-light);
+  margin-bottom: 7px;
+}
+
+.field input {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1.5px solid var(--cream-dark);
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: var(--brown);
+  background: white;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.field input:focus {
+  border-color: var(--orange);
+}
+
+.field input::placeholder {
+  color: rgba(43,26,13,0.3);
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 18px;
+  background: var(--orange);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-submit:hover { background: var(--orange-dark); }
+.btn-submit:active { transform: scale(0.98); }
+
+.form-privacy {
+  text-align: center;
+  font-size: 11px;
+  color: rgba(43,26,13,0.35);
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+/* ── WHAT YOU GET ── */
+.section-get {
+  background: var(--cream-light);
+  padding: 56px 24px;
+}
+
+.section-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  color: var(--brown);
+  text-align: center;
+  margin-bottom: 40px;
+  line-height: 1.2;
+}
+
+/* ── VIDEO PLACEHOLDER ── */
+.video-placeholder {
+  background: var(--brown);
+  border-radius: 16px;
+  aspect-ratio: 16/9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+  /* ⬇ REMPLACER PAR : <iframe src="https://www.youtube.com/embed/ID" ...> */
+}
+
+.video-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(247,148,29,0.1) 0%, transparent 70%);
+}
+
+.play-btn {
+  width: 72px;
+  height: 72px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.video-placeholder p {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.5px;
+}
+
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: white;
+  border-radius: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--cream-dark);
+}
+
+.benefit-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(247,148,29,0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--orange);
+}
+
+.benefit-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 3px;
+}
+
+.benefit-desc {
+  font-size: 12.5px;
+  color: var(--brown-light);
+  line-height: 1.5;
+}
+
+/* ── SOCIAL PROOF ── */
+.section-proof {
+  background: var(--brown);
+  padding: 56px 24px;
+  text-align: center;
+}
+
+.proof-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3.5vw, 30px);
+  color: white;
+  margin-bottom: 36px;
+  font-weight: 700;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.stat-item {
+  flex: 1;
+  min-width: 120px;
+  padding: 0 20px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-item:last-child { border-right: none; }
+
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--orange);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.4;
+}
+
+/* ── SECOND CTA ── */
+.section-cta {
+  background: var(--cream);
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  color: var(--brown);
+  margin-bottom: 12px;
+  line-height: 1.15;
+}
+
+.cta-title .italic { font-style: italic; color: var(--orange); }
+
+.cta-sub {
+  font-size: 15px;
+  color: var(--brown-light);
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+.form-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.form-inline input {
+  padding: 16px 20px;
+  border: 1.5px solid var(--cream-dark);
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: var(--brown);
+  background: white;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-inline input:focus { border-color: var(--orange); }
+.form-inline input::placeholder { color: rgba(43,26,13,0.3); }
+
+.form-inline .btn-submit { margin-top: 0; }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--brown-mid);
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.footer p {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.8;
+}
+
+.footer strong { color: rgba(255,255,255,0.5); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .hero { padding: 40px 20px 0; }
+  .form-card { padding: 32px 20px 40px; border-radius: 16px 16px 0 0; }
+  .stats-row { gap: 16px; }
+  .stat-item { border-right: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--orange)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span>Vidéo offerte — 100% gratuit</span>
+    </div>
+
+    <!-- PHOTO PLACEHOLDER — remplacer ce bloc par <img> quand la photo est disponible -->
+    <div class="photo-placeholder">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Photo Esther</span>
+    </div>
+
+    <h1 class="hero-title">
+      Apprends ma recette
+      <span class="accent">signature</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Je te partage gratuitement la recette que mes élèves adorent le plus — filmée dans ma cuisine, étape par étape, sans rien cacher.
+    </p>
+
+    <!-- FORMULAIRE PRINCIPAL -->
+    <div class="form-card">
+      <h2 class="form-card-title">Je veux ma vidéo gratuite</h2>
+      <p class="form-card-sub">Entre tes informations ci-dessous et je t'envoie la vidéo directement dans ta boîte mail.</p>
+
+      <!-- ⬇ ACTION : remplacer # par l'URL Brevo/Mailchimp quand configuré -->
+      <form action="#" method="POST">
+        <div class="field">
+          <label for="prenom">Ton prénom</label>
+          <input type="text" id="prenom" name="prenom" placeholder="Ex : Aminata" required>
+        </div>
+        <div class="field">
+          <label for="email">Ton adresse email</label>
+          <input type="email" id="email" name="email" placeholder="ton@email.com" required>
+        </div>
+        <button type="submit" class="btn-submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          Envoie-moi la vidéo gratuite
+        </button>
+      </form>
+
+      <p class="form-privacy">
+        Tes informations sont confidentielles. Aucun spam, jamais.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══ CE QUE TU REÇOIS ══ -->
+<section class="section-get">
+  <div class="section-inner">
+
+    <p class="section-label">Ce que tu reçois</p>
+    <h2 class="section-title">Une vidéo, une vraie recette,<br>tous les secrets inclus</h2>
+
+    <!-- VIDEO PLACEHOLDER — remplacer ce bloc par <iframe YouTube> quand la vidéo est prête -->
+    <div class="video-placeholder">
+      <div class="play-btn">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+      <p>Vidéo à venir — bientôt disponible</p>
+    </div>
+
+    <div class="benefits-list">
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>
+        </div>
+        <div>
+          <div class="benefit-title">La recette complète, étape par étape</div>
+          <div class="benefit-desc">Chaque geste expliqué clairement, comme si j'étais à côté de toi dans ta cuisine.</div>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="benefit-title">Le secret que peu de gens connaissent</div>
+          <div class="benefit-desc">L'astuce que je partage uniquement avec mes élèves — et aujourd'hui, avec toi.</div>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="benefit-title">Moins de 5 minutes pour tout comprendre</div>
+          <div class="benefit-desc">Court, précis, applicable immédiatement. Pas de blabla, juste l'essentiel.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ PREUVE SOCIALE ══ -->
+<section class="section-proof">
+  <div class="section-inner">
+    <h2 class="proof-title">Rejoins une communauté qui cuisine mieux chaque jour</h2>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-number">25K+</div>
+        <div class="stat-label">Abonnés<br>sur 6 plateformes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">80K</div>
+        <div class="stat-label">Vues/mois<br>sur Pinterest</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">9</div>
+        <div class="stat-label">Spécialités<br>enseignées</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Pays<br>touchés</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ SECOND CTA ══ -->
+<section class="section-cta">
+  <h2 class="cta-title">
+    Prête à cuisiner<br>
+    <span class="italic">comme une pro ?</span>
+  </h2>
+  <p class="cta-sub">
+    Entre ton email ci-dessous et reçois ta vidéo gratuite maintenant.
+  </p>
+
+  <form class="form-inline" action="#" method="POST">
+    <input type="text" name="prenom" placeholder="Ton prénom" required>
+    <input type="email" name="email" placeholder="ton@email.com" required>
+    <button type="submit" class="btn-submit">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Je veux ma vidéo gratuite
+    </button>
+  </form>
+</section>
+
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <p>
+    <strong>Esther is Cooking</strong> · Cotonou, Bénin<br>
+    En t'inscrivant, tu acceptes de recevoir des emails de ma part. Tu peux te désabonner à tout moment.
+  </p>
+</footer>
+
+</body>
+</html>
